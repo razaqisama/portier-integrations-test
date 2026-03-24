@@ -1,0 +1,5 @@
+echo "🚀 [Husky] Running TypeScript check on staged files..."
+npx tsc --noEmit
+
+echo "🚀 [Husky] Running Biome check on staged files..."
+npx biome check --staged --write
