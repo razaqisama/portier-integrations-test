@@ -1,3 +1,21 @@
+export enum EIntegrationStatus {
+  SYNCED = "SYNCED",
+  SYNCING = "SYNCING",
+  CONFLICT = "CONFLICT",
+  ERROR = "ERROR",
+}
+
+export type IntegrationStatus = EIntegrationStatus;
+
+export interface IntegrationOverview {
+  id: string;
+  application_id: string; // Penting: Ini identifier asli yang bakal dilempar ke API
+  name: string;
+  status: IntegrationStatus;
+  last_synced_at: string | null;
+  version: string;
+}
+
 export type ChangeType = "UPDATE" | "DELETE";
 
 interface BaseChange {
